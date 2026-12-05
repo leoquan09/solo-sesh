@@ -34,6 +34,10 @@ let countdownInterval = null;
 let currentSeconds = 300; 
 let endtime;
 
+function getTime() {
+    return Date.now() % 86400000;
+}
+
 function formatTime(totalSeconds) {
     const minutes = Math.floor(totalSeconds / 60);
     const seconds = totalSeconds % 60;
@@ -54,8 +58,8 @@ function startTimer() {
     updateTimerDisplay();
 
     countdownInterval = setInterval(() => {
-        if (endtime - Date.now() > 0) {
-            currentSeconds = Math.ceil(endtime - Date.now() / 1000);
+        if (endtime - getTime() > 0) {
+            currentSeconds = Math.ceil((endtime - getTime()) / 1000);
             updateTimerDisplay();
         } else {
             clearInterval(countdownInterval);
@@ -81,7 +85,7 @@ getTrickBtn.addEventListener('pointerup', () => {
     const activePreset = document.querySelector('.preset-btn.active');
     if (activePreset) {
         currentSeconds = parseInt(activePreset.dataset.seconds);
-        endtime = Date.now() + currentSeconds * 1000;
+        endtime = getTime() + currentSeconds * 1000;
     }
 
     container.textContent = tricks[Math.floor(Math.random() * tricks.length)];
