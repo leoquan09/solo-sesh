@@ -7,4 +7,4 @@ The instructions to download the bookmark may be slightly different if you are o
 
 
 
-** btw all the html and css is vibe coded (T^T) which is why it actually looks good **
+** btw all the html and css is vibe coded (T^T) which is why it actually looks good. Thank you Google Gemini :) **
