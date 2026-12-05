@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solo Sesh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.png">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <span class="badge">SOLO SESH</span>
+            <h1>SOLO SESH</h1>
+            <p class="subtitle">Roll the dice. Land the trick.</p>
+        </header>
+
+        <div class="trick-board">
+            <div class="timer-bar">
+                <div class="timer-presets">
+                    <button type="button" class="preset-btn" data-seconds="600">10M</button>
+                    <button type="button" class="preset-btn active" data-seconds="300">5M</button>
+                    <button type="button" class="preset-btn" data-seconds="120">2M</button>
+                </div>
+
+                <div class="timer-display-wrap">
+                    <span id="timerDisplay">05:00</span>
+                </div>
+            </div>
+
+            <div id="output" class="trick-display">READY TO ROLL</div>
+        </div>
+
+        <button id="trickBtn" class="skate-btn">GET TRICK</button>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

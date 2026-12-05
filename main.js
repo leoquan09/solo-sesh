@@ -1,0 +1,88 @@
+const newItemBtn = document.getElementById('trickBtn');
+const container = document.getElementById('output');
+const timerDisplay = document.getElementById('timerDisplay');
+const presetBtns = document.querySelectorAll('.preset-btn');
+
+let tricks = [
+    "Tre Flip",
+    "Hardflip",
+    "Varial Heelflip",
+    "Frontside Heelflip",
+    "bs Kickflip",
+    "Bigflip",
+    "bs Bigspin",
+    "Fs Bigspin",
+    "Fakie Tre Flip",
+    "Fakie Bigspin",
+    "Fakie Hardflip",
+    "Half-Cab Flip",
+    "Full Cab",
+    "Nollie Kickflip",
+    "Nollie Heelflip",
+    "Nollie Frontside 180",
+    "Nollie bs 180",
+    "Nollie Bigspin",
+    "Nollie Varial Kickflip",
+    "Switch Kickflip",
+    "Switch Heelflip",
+    "Switch Frontside Flip",
+    "Switch Frontside 180",
+    "Switch bs 180"
+];
+
+let countdownInterval = null;
+let currentSeconds = 300; 
+
+function formatTime(totalSeconds) {
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+}
+
+function updateTimerDisplay() {
+    timerDisplay.textContent = formatTime(currentSeconds);
+    if (currentSeconds <= 10 && currentSeconds > 0) {
+        timerDisplay.classList.add('time-low');
+    } else {
+        timerDisplay.classList.remove('time-low');
+    }
+}
+
+function startTimer() {
+    clearInterval(countdownInterval);
+    updateTimerDisplay();
+
+    countdownInterval = setInterval(() => {
+        if (currentSeconds > 0) {
+            currentSeconds--;
+            updateTimerDisplay();
+        } else {
+            clearInterval(countdownInterval);
+            timerDisplay.textContent = "00:00";
+            timerDisplay.classList.add('time-low');
+        }
+    }, 1000);
+}
+
+presetBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        presetBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        currentSeconds = parseInt(btn.dataset.seconds);
+        clearInterval(countdownInterval);
+        updateTimerDisplay();
+        timerDisplay.classList.remove('time-low');
+    });
+});
+
+newItemBtn.addEventListener('pointerup', () => {
+    const activePreset = document.querySelector('.preset-btn.active');
+    if (activePreset) {
+        currentSeconds = parseInt(activePreset.dataset.seconds);
+    }
+
+    container.textContent = tricks[Math.floor(Math.random() * tricks.length)];
+
+    startTimer();
+});
