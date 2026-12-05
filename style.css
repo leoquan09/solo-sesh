@@ -10,18 +10,23 @@ body {
     background-size: 16px 16px;
     color: #f4f4f0;
     font-family: 'Space Mono', monospace;
-    min-height: 100vh;
+    min-height: 100dvh; /* Uses dynamic mobile viewport height */
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: stretch; /* Stretches shell to fill full screen height */
     overflow-x: hidden;
+    margin: 0;
+    padding-top: env(safe-area-inset-top);    /* Respects iPhone notch */
+    padding-bottom: env(safe-area-inset-bottom); /* Respects home bar */
 }
 
 /* Holds the swipe track and the dots vertically */
 .app-shell {
     width: 100%;
+    min-height: 100%;
     display: flex;
     flex-direction: column;
+    justify-content: center; /* Centers cards and dots cleanly within the full height */
     align-items: center;
 }
 
