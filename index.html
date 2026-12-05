@@ -73,13 +73,75 @@
                 </section>
             </div>
 
+            <!-- PAGE 3: Save to Home Screen -->
+            <div class="card-slide">
+                <section class="container">
+                    <header>
+                        <span class="badge">SOLO SESH</span>
+                        <h1>GET APP</h1>
+                        <p class="subtitle">Save to your iPhone home screen.</p>
+                    </header>
+
+                    <div class="trick-board install-board">
+                        <div class="install-step">
+                            <span class="step-num">01</span>
+                            <span class="step-text">OPEN IN <strong>SAFARI</strong> ON IPHONE</span>
+                        </div>
+                        <div class="install-step">
+                            <span class="step-num">02</span>
+                            <span class="step-text">TAP THE <strong>SHARE</strong> ICON AT THE BOTTOM</span>
+                        </div>
+                        <div class="install-step">
+                            <span class="step-num">03</span>
+                            <span class="step-text">TAP <strong>ADD TO HOME SCREEN</strong></span>
+                        </div>
+                    </div>
+
+                    <button type="button" class="skate-btn" onclick="document.getElementById('swipeTrack').scrollTo({ left: document.getElementById('swipeTrack').clientWidth, behavior: 'smooth' })">
+                        BACK TO SESH
+                    </button>
+
+                </section>
+            </div>
+
+            <!-- Slide 4: Credits -->
+            <div class="card-slide">
+                <div class="container">
+                    <span class="badge">SOLO SESH</span>
+                    <h1>CREDITS</h1>
+                    <p class="subtitle">Built for solo skate sessions.</p>
+
+                    <div class="trick-board credits-board">
+                        <div class="credit-row">
+                            <span class="credit-label">CREATED BY</span>
+                            <span class="credit-value">LEO QUAN</span>
+                        </div>
+                        <div class="credit-row">
+                            <span class="credit-label">DESIGN & CODE</span>
+                            <span class="credit-value">LEO QUAN</span>
+                        </div>
+                        <div class="credit-row">
+                            <span class="credit-label">VERSION</span>
+                            <span class="credit-value">V1.0</span>
+                        </div>
+                    </div>
+
+                    <a href="https://github.com/leoquan09/solo-sesh" target="_blank" rel="noopener noreferrer" class="skate-btn credit-link-btn">
+                        VIEW GITHUB
+                    </a>
+                </div>
+            </div>
         </div>
 
         <!-- Square Page Indicator Dots -->
-        <div class="page-dots" id="pageDots">
-            <button type="button" class="dot active" aria-label="Page 1"></button>
-            <button type="button" class="dot" aria-label="Page 2"></button>
+        <div class="page-dots">
+            <button class="dot active" aria-label="Session"></button>
+            <button class="dot" aria-label="Trick Log"></button>
+            <button class="dot" aria-label="Get App"></button>
+            <button class="dot" aria-label="Credits"></button>
         </div>
+
+
     </div>
 
     <script src="main.js"></script>

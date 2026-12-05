@@ -349,3 +349,73 @@ h1 {
         color: #121212;
     }
 }
+
+.credits-board {
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+    text-align: left;
+}
+
+.credit-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #121212;
+    border: 1px solid #333;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+}
+
+.credit-label {
+    color: #9e9e9e;
+    font-weight: 700;
+}
+
+.credit-value {
+    color: #ffd000;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.credit-link-btn {
+    display: block;
+    text-decoration: none;
+}
+
+.install-board {
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+    text-align: left;
+}
+
+.install-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #121212;
+    border: 1px solid #333;
+    padding: 10px 12px;
+    font-size: 0.78rem;
+    line-height: 1.35;
+}
+
+.step-num {
+    flex-shrink: 0;
+    background: #ff4500;
+    color: #121212;
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 3px 6px;
+}
+
+.step-text {
+    color: #f4f4f0;
+}
+
+.step-text strong {
+    color: #ffd000;
+}
+
+

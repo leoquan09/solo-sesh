@@ -165,19 +165,63 @@ trickFormUI.addEventListener('submit', (e) => {
 // Open new page/section logic
 const swipeTrack = document.getElementById('swipeTrack');
 const dots = document.querySelectorAll('.dot');
+const realSlides = Array.from(swipeTrack.querySelectorAll('.card-slide'));
+const totalReal = realSlides.length;
 
+const firstClone = realSlides[0].cloneNode(true);
+const lastClone = realSlides[totalReal - 1].cloneNode(true);
+firstClone.classList.add('clone');
+lastClone.classList.add('clone');
+
+firstClone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+lastClone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+
+swipeTrack.appendChild(firstClone);
+swipeTrack.insertBefore(lastClone, realSlides[0]);
+
+function jumpToIndex(trackIndex) {
+    swipeTrack.style.scrollBehavior = 'auto';
+    swipeTrack.scrollLeft = swipeTrack.clientWidth * trackIndex;
+    swipeTrack.style.scrollBehavior = 'smooth';
+}
+
+jumpToIndex(1);
+
+let scrollEndTimer;
 swipeTrack.addEventListener('scroll', () => {
-    const activeIndex = Math.round(swipeTrack.scrollLeft / swipeTrack.clientWidth);
+    const slideWidth = swipeTrack.clientWidth;
+    if (!slideWidth) return;
+
+    const rawIndex = Math.round(swipeTrack.scrollLeft / slideWidth);
+
+    let realIndex = rawIndex - 1;
+    if (rawIndex === 0) realIndex = totalReal - 1;
+    if (rawIndex === totalReal + 1) realIndex = 0;
+
     dots.forEach((dot, idx) => {
-        dot.classList.toggle('active', idx === activeIndex);
+        dot.classList.toggle('active', idx === realIndex);
     });
+
+    clearTimeout(scrollEndTimer);
+    scrollEndTimer = setTimeout(() => {
+        if (rawIndex === 0) {
+            jumpToIndex(totalReal);
+        } else if (rawIndex === totalReal + 1) {
+            jumpToIndex(1);
+        }
+    }, 90);
 });
 
 dots.forEach((dot, idx) => {
     dot.addEventListener('click', () => {
         swipeTrack.scrollTo({
-            left: swipeTrack.clientWidth * idx,
+            left: swipeTrack.clientWidth * (idx + 1),
             behavior: 'smooth'
         });
     });
+});
+
+window.addEventListener('resize', () => {
+    const activeDotIdx = Array.from(dots).findIndex(d => d.classList.contains('active'));
+    jumpToIndex((activeDotIdx >= 0 ? activeDotIdx : 0) + 1);
 });
