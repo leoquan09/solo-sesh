@@ -2,8 +2,11 @@ const getTrickBtn = document.getElementById('trickBtn');
 const container = document.getElementById('output');
 const timerDisplay = document.getElementById('timerDisplay');
 const presetBtns = document.querySelectorAll('.preset-btn');
+const trickListUI = document.getElementById('trick-list');
+const trickFormUI = document.getElementById('trickForm');
+const trickSubmitInput = document.getElementById('trickInput')
 
-let tricks = [
+let tricksPreset = [
     "Tre Flip",
     "Hardflip",
     "Varial Heelflip",
@@ -30,6 +33,8 @@ let tricks = [
     "Switch bs 180"
 ];
 
+let tricks = JSON.parse(localStorage.getItem('tricks')) || tricksPreset;
+
 let countdownInterval = null;
 let currentSeconds = 300; 
 let endtime;
@@ -53,6 +58,13 @@ function updateTimerDisplay() {
     }
 }
 
+let crossIcon = `
+    <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square">
+        <line x1="2" y1="2" x2="10" y2="10"></line>
+        <line x1="10" y1="2" x2="2" y2="10"></line>
+    </svg>
+`;
+
 function startTimer() {
     clearInterval(countdownInterval);
     updateTimerDisplay();
@@ -68,6 +80,55 @@ function startTimer() {
         }
     }, 1000);
 }
+
+function renderList() {
+    trickListUI.innerHTML = '';
+    tricks.forEach((trick, index) => {
+        let el = document.createElement('li');
+        el.classList.add('trick-item');
+
+        let name = document.createElement('span');
+        name.textContent = trick;
+
+        let delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.classList.add('delete-btn');
+        delBtn.innerHTML = crossIcon;
+
+        delBtn.setAttribute('aria-label', `Delete ${trick}`);
+
+        let confirmTimeout;
+
+        delBtn.addEventListener('click', () => {
+            if (!delBtn.classList.contains('confirming')) {
+                document.querySelectorAll('.delete-btn.confirming').forEach(btn => {
+                    btn.classList.remove('confirming');
+                    btn.innerHTML = crossIcon;
+                });
+
+                delBtn.classList.add('confirming');
+                delBtn.textContent = 'SURE?';
+
+                confirmTimeout = setTimeout(() => {
+                    delBtn.classList.remove('confirming');
+                    delBtn.innerHTML = crossIcon;
+                }, 2500);
+            } else {
+                clearTimeout(confirmTimeout);
+                tricks.splice(index, 1);
+                localStorage.setItem('tricks', JSON.stringify(tricks));
+                renderList();
+            }
+        });
+
+        el.append(name, delBtn);
+        trickListUI.append(el);
+    });
+}
+
+
+
+renderList();
 
 presetBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -92,6 +153,14 @@ getTrickBtn.addEventListener('pointerup', () => {
 
     startTimer();
 });
+
+trickFormUI.addEventListener('submit', (e) => {
+    e.preventDefault();
+    tricks.unshift(trickSubmitInput.value);
+    localStorage.setItem('tricks', JSON.stringify(tricks));
+    renderList();
+    trickSubmitInput.value = '';
+})
 
 // Open new page/section logic
 const swipeTrack = document.getElementById('swipeTrack');

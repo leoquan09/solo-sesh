@@ -21,8 +21,8 @@
                 <main class="container">
                     <header>
                         <span class="badge">SOLO SESH</span>
-                        <h1>SOLO SESH</h1>
-                        <p class="subtitle">Roll the dice. Land the trick.</p>
+                        <h1>SESSION</h1>
+                        <p class="subtitle">Get tricks. Land them.</p>
                     </header>
 
                     <div class="trick-board">
@@ -45,20 +45,31 @@
                 </main>
             </div>
 
-            <!-- PAGE 2: Your Second Page -->
+            <!-- PAGE 2: Trick List -->
             <div class="card-slide">
                 <section class="container">
                     <header>
-                        <span class="badge">PAGE TWO</span>
-                        <h1>TRICK LIST</h1>
-                        <p class="subtitle">Track what you've landed.</p>
+                        <span class="badge">SOLO SESH</span>
+                        <h1>TRICK LOG</h1>
+                        <p class="subtitle">Your active trick pool.</p>
                     </header>
 
-                    <div class="trick-board">
-                        <div class="trick-display">YOUR SECOND PAGE</div>
+                    <div class="trick-board list-board">
+                        <ul class="trick-list" id="trick-list">
+                        </ul>
                     </div>
 
-                    <button class="skate-btn">ACTION BUTTON</button>
+                    <!-- Inline Input Form -->
+                    <form id="trickForm" class="trick-form">
+                        <input 
+                            type="text" 
+                            id="trickInput" 
+                            placeholder="ENTER TRICK..." 
+                            autocomplete="off" 
+                            required
+                        >
+                        <button type="submit" class="skate-btn submit-btn">+</button>
+                    </form>
                 </section>
             </div>
 
