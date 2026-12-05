@@ -14,7 +14,41 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    overflow-x: hidden; /* Prevents outer page bounce */
+}
+
+/* Holds the swipe track and the dots vertically */
+.app-shell {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Horizontal scroll container */
+.swipe-track {
+    width: 100%;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.swipe-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* Full-screen slide wrapper with room for the 10px shadow */
+.card-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    scroll-snap-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 26px 16px 20px; 
 }
 
 .container {
@@ -121,7 +155,7 @@ h1 {
     border-color: #ff4500;
 }
 
-#output {
+.trick-display {
     font-family: 'Archivo Black', sans-serif;
     font-size: 1.75rem;
     color: #ffd000;
@@ -130,7 +164,7 @@ h1 {
     margin: auto 0;
 }
 
-#trickBtn {
+.skate-btn {
     width: 100%;
     background-color: #f4f4f0;
     color: #121212;
@@ -145,12 +179,37 @@ h1 {
     transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
-#trickBtn:hover {
+.skate-btn:hover {
     background-color: #ffd000;
     box-shadow: 5px 5px 0px #ff4500;
 }
 
-#trickBtn:active {
+.skate-btn:active {
     transform: translate(4px, 4px);
     box-shadow: 1px 1px 0px #ff4500;
+}
+
+/* Page Indicator Dots */
+.page-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background-color: #262626;
+    border: 1px solid #444;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.15s ease;
+}
+
+.dot.active {
+    width: 24px;
+    background-color: #ff4500;
+    border-color: #f4f4f0;
 }

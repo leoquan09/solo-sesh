@@ -92,3 +92,23 @@ getTrickBtn.addEventListener('pointerup', () => {
 
     startTimer();
 });
+
+// Open new page/section logic
+const swipeTrack = document.getElementById('swipeTrack');
+const dots = document.querySelectorAll('.dot');
+
+swipeTrack.addEventListener('scroll', () => {
+    const activeIndex = Math.round(swipeTrack.scrollLeft / swipeTrack.clientWidth);
+    dots.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === activeIndex);
+    });
+});
+
+dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => {
+        swipeTrack.scrollTo({
+            left: swipeTrack.clientWidth * idx,
+            behavior: 'smooth'
+        });
+    });
+});

@@ -12,31 +12,64 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/icon.png">
 </head>
 <body>
-    <main class="container">
-        <header>
-            <span class="badge">SOLO SESH</span>
-            <h1>SOLO SESH</h1>
-            <p class="subtitle">Roll the dice. Land the trick.</p>
-        </header>
+    <div class="app-shell">
+        <!-- Horizontal Swipe Track -->
+        <div class="swipe-track" id="swipeTrack">
+            
+            <!-- PAGE 1: Solo Sesh -->
+            <div class="card-slide">
+                <main class="container">
+                    <header>
+                        <span class="badge">SOLO SESH</span>
+                        <h1>SOLO SESH</h1>
+                        <p class="subtitle">Roll the dice. Land the trick.</p>
+                    </header>
 
-        <div class="trick-board">
-            <div class="timer-bar">
-                <div class="timer-presets">
-                    <button type="button" class="preset-btn" data-seconds="600">10M</button>
-                    <button type="button" class="preset-btn active" data-seconds="300">5M</button>
-                    <button type="button" class="preset-btn" data-seconds="120">2M</button>
-                </div>
+                    <div class="trick-board">
+                        <div class="timer-bar">
+                            <div class="timer-presets">
+                                <button type="button" class="preset-btn" data-seconds="600">10M</button>
+                                <button type="button" class="preset-btn active" data-seconds="300">5M</button>
+                                <button type="button" class="preset-btn" data-seconds="120">2M</button>
+                            </div>
 
-                <div class="timer-display-wrap">
-                    <span id="timerDisplay">05:00</span>
-                </div>
+                            <div class="timer-display-wrap">
+                                <span id="timerDisplay">05:00</span>
+                            </div>
+                        </div>
+
+                        <div id="output" class="trick-display">READY TO ROLL</div>
+                    </div>
+
+                    <button id="trickBtn" class="skate-btn">GET TRICK</button>
+                </main>
             </div>
 
-            <div id="output" class="trick-display">READY TO ROLL</div>
+            <!-- PAGE 2: Your Second Page -->
+            <div class="card-slide">
+                <section class="container">
+                    <header>
+                        <span class="badge">PAGE TWO</span>
+                        <h1>TRICK LIST</h1>
+                        <p class="subtitle">Track what you've landed.</p>
+                    </header>
+
+                    <div class="trick-board">
+                        <div class="trick-display">YOUR SECOND PAGE</div>
+                    </div>
+
+                    <button class="skate-btn">ACTION BUTTON</button>
+                </section>
+            </div>
+
         </div>
 
-        <button id="trickBtn" class="skate-btn">GET TRICK</button>
-    </main>
+        <!-- Square Page Indicator Dots -->
+        <div class="page-dots" id="pageDots">
+            <button type="button" class="dot active" aria-label="Page 1"></button>
+            <button type="button" class="dot" aria-label="Page 2"></button>
+        </div>
+    </div>
 
     <script src="main.js"></script>
 </body>
