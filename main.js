@@ -1,4 +1,4 @@
-const newItemBtn = document.getElementById('trickBtn');
+const getTrickBtn = document.getElementById('trickBtn');
 const container = document.getElementById('output');
 const timerDisplay = document.getElementById('timerDisplay');
 const presetBtns = document.querySelectorAll('.preset-btn');
@@ -32,6 +32,7 @@ let tricks = [
 
 let countdownInterval = null;
 let currentSeconds = 300; 
+let endtime;
 
 function formatTime(totalSeconds) {
     const minutes = Math.floor(totalSeconds / 60);
@@ -53,8 +54,8 @@ function startTimer() {
     updateTimerDisplay();
 
     countdownInterval = setInterval(() => {
-        if (currentSeconds > 0) {
-            currentSeconds--;
+        if (endtime - Date.now() > 0) {
+            currentSeconds = Math.ceil(endtime - Date.now() / 1000);
             updateTimerDisplay();
         } else {
             clearInterval(countdownInterval);
@@ -76,10 +77,11 @@ presetBtns.forEach(btn => {
     });
 });
 
-newItemBtn.addEventListener('pointerup', () => {
+getTrickBtn.addEventListener('pointerup', () => {
     const activePreset = document.querySelector('.preset-btn.active');
     if (activePreset) {
         currentSeconds = parseInt(activePreset.dataset.seconds);
+        endtime = Date.now() + currentSeconds * 1000;
     }
 
     container.textContent = tricks[Math.floor(Math.random() * tricks.length)];
